@@ -306,3 +306,12 @@ menuStyle.textContent = `
     .dropdown-content a:nth-child(${Math.ceil(menuLinks.length / 2)}) { border-bottom: none; }
 }`;
 document.head.appendChild(menuStyle);
+
+// picture and names for the phone's "now playing" panel
+if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+        title: document.querySelector('.german-name').textContent,
+        artist: document.querySelector('.latin-name').textContent,
+        artwork: [{ src: '../icon-512.png', sizes: '512x512', type: 'image/png' }]
+    });
+}
