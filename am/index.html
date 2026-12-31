@@ -203,6 +203,18 @@
         left: -2%; 
         overflow: visible;
     }
+
+    .credit-link,
+.credit-link:visited,
+.credit-link:active {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.credit-link:hover,
+.credit-link:focus-visible {
+  text-decoration: underline;
+}
 </style>
 
 <script src="../script.js" defer></script>
@@ -251,7 +263,12 @@
         </div>
         <audio id="myAudio" src="../audio/am.mp3" preload="metadata"></audio>
     </div>
-    <p>bla8 xeno-canto.org (XC670887)<br>Z. D.<br>Burley, Hampshire, England, United Kingdom</p>
+    <p class="credit-box">
+  <a class="credit-link" href="https://xeno-canto.org/670887" target="_blank" rel="noopener">xeno-canto.org (XC670887)</a><br>
+  Z. D.<br>
+  Burley, Hampshire, England, United Kingdom<br>
+  Licence: <a class="credit-link" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>
+</p>
 </div>
 
 </body>
