@@ -5,7 +5,7 @@ Jeder Vogel hat seine eigene Seite. Die Vögel des jeweiligen Miniguides sind pe
 
 ## Einheimische Singvögel
 
-| Bird | Latin name | Recording | Recordist | License |
+| Bird | Latin name | Recording | Recordist | Licence |
 |---|---|---|---|---|
 | [Amsel](./am/) | *Turdus merula* | [XC670887](https://xeno-canto.org/670887) | Z. D. | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Blaumeise](./bm/) | *Cyanistes caeruleus* | [XC973366](https://xeno-canto.org/973366) | Christian Kahle | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -20,7 +20,7 @@ Jeder Vogel hat seine eigene Seite. Die Vögel des jeweiligen Miniguides sind pe
 
 ## Einheimische Wasservögel
 
-| Bird | Latin name | Recording | Recordist | License |
+| Bird | Latin name | Recording | Recordist | Licence |
 |---|---|---|---|---|
 | [Bachstelze](./ba/) | *Motacilla alba* | [XC1193625](https://xeno-canto.org/1193625) | Lionel Triboulin | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Blässhuhn](./bl/) | *Fulica atra* | [XC834775](https://xeno-canto.org/834775) | Grégoire Chauvot, Mélia Roger | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
