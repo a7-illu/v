@@ -286,3 +286,23 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault(); // stops the page from scrolling
     if (!e.repeat) playBtn.click();
 });
+
+// two-column menu on short screens
+const menuStyle = document.createElement('style');
+menuStyle.textContent = `
+.dropdown-content.show {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+@media (max-height: 560px) {
+    .dropdown-content.show {
+        display: grid !important;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(${Math.ceil(menuLinks.length / 2)}, auto);
+        grid-template-columns: 1fr 1fr;
+        min-width: 360px;
+    }
+    .dropdown-content a:nth-child(-n+${Math.ceil(menuLinks.length / 2)}) { border-right: 0.5px solid black; }
+    .dropdown-content a:nth-child(${Math.ceil(menuLinks.length / 2)}) { border-bottom: none; }
+}`;
+document.head.appendChild(menuStyle);
