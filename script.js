@@ -238,3 +238,51 @@ window.addEventListener('pageshow', (event) => {
         });
     }
 });
+
+// show only the credit for the part that's playing
+const credits = document.querySelectorAll('.credit-box[data-start]');
+
+function showCredit(time) {
+    let current = 0;
+    credits.forEach((c, i) => { if (time >= Number(c.dataset.start)) current = i; });
+    credits.forEach((c, i) => { c.hidden = i !== current; });
+}
+
+audio.addEventListener('timeupdate', () => showCredit(audio.currentTime));
+audio.addEventListener('ended', () => showCredit(0));
+showCredit(0);
+
+// thin marker in the progress bar where each new clip starts
+const markers = [];
+
+function addMarkers() {
+    credits.forEach(c => {
+        const start = Number(c.dataset.start);
+        if (!start) return; // no marker at 0
+        const el = document.createElement('div');
+        const pct = (start / audio.duration) * 100;
+        el.style.cssText = `position:absolute; top:10.5px; bottom:10.5px; width:1px; left:${pct}%; pointer-events:none; background:black;`;
+        progressContainer.appendChild(el);
+        markers.push({ el, pct });
+    });
+}
+
+function colorMarkers() {
+    const fill = parseFloat(progressBar.style.width) || 0;
+    markers.forEach(m => m.el.style.background = fill >= m.pct ? '#fff5d6' : 'black');
+    requestAnimationFrame(colorMarkers);
+}
+
+if (credits.length > 1) {
+    if (audio.readyState >= 1) addMarkers();
+    else audio.addEventListener('loadedmetadata', addMarkers, { once: true });
+    colorMarkers();
+}
+
+// space bar plays/pauses
+document.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space') return;
+    if (e.target.closest('button, a')) return; // focused buttons and links already react
+    e.preventDefault(); // stops the page from scrolling
+    if (!e.repeat) playBtn.click();
+});
